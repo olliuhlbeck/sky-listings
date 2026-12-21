@@ -9,6 +9,8 @@ import sellHouse from '../../assets/sellHouse.jpg';
 import Button from '../../components/GeneralComponents/Button';
 import heroSection from '../../assets/heroSection.png';
 import darkHeroSection from '../../assets/darkHeroSection.png';
+import landingPageBackground from '../../assets/landingPageBackgroundImage.jpg';
+import darkLandingPageBackground from '../../assets/darkLandingPageBackgroundImage.jpg';
 import { useEffect } from 'react';
 
 const HomePage = () => {
@@ -24,7 +26,21 @@ const HomePage = () => {
   }, []);
 
   return (
-    <main className='flex flex-col justify-center items-center'>
+    <main className='relative flex flex-col justify-center items-center min-h-screen [&>*:nth-child(n+3)]:relative'>
+      {/* Light mode background layer: sized to the screen, not the page */}
+      <div
+        className='fixed inset-0 bg-cover bg-[center_50%] block dark:hidden'
+        style={{ backgroundImage: `url(${landingPageBackground})` }}
+        aria-hidden='true'
+      ></div>
+
+      {/* Dark mode background layer */}
+      <div
+        className='fixed inset-0 bg-cover bg-[center_50%] hidden dark:block'
+        style={{ backgroundImage: `url(${darkLandingPageBackground})` }}
+        aria-hidden='true'
+      ></div>
+
       {/* Descriptive slogan to lure users attraction */}
       <div className='w-1/2 md:w-1/3 lg:w-1/4 flex items-center justify-center mt-4 mb-12 lg:mt-6 lg:mb-8'>
         <img
